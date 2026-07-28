@@ -648,7 +648,6 @@ export function getRandomColor() {
   return colors[Math.floor(Math.random() * colors.length)];
 }
 
-export default botConfig;
 
 // Example Command: Replies "Pong!" when someone types "!ping"
 client.on('messageCreate', (message) => {
