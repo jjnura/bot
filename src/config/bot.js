@@ -649,3 +649,48 @@ export function getRandomColor() {
 }
 
 export default botConfig;
+
+
+
+
+
+const { Client, GatewayIntentBits } = require('discord.js');
+const express = require('express');
+
+// 1. WEB SERVER SETUP (Keeps the hosting provider happy)
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+app.get('/', (req, res) => {
+    res.send('Discord Bot is alive and running 24/7!');
+});
+
+app.listen(PORT, () => {
+    console.log(`Web server listening on port ${PORT}`);
+});
+
+// 2. DISCORD BOT SETUP
+const client = new Client({
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.MessageContent
+    ]
+});
+
+client.once('ready', () => {
+    console.log(`Logged in as ${client.user.tag}! Bot is ready.`);
+});
+
+// Example Command: Replies "Pong!" when someone types "!ping"
+client.on('messageCreate', (message) => {
+    if (message.author.bot) return;
+
+    if (message.content === '!ping') {
+        message.reply('Pong! 🏓');
+    }
+});
+
+// Log in using your secure Environment Variable token
+client.login(process.env.DISCORD_TOKEN);
+
